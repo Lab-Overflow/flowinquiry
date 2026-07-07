@@ -1,0 +1,51 @@
+{
+  "name": "flowinquiry",
+  "private": true,
+  "version": "0.0.1",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@eslint/compat": "^1.4.1",
+    "@eslint/js": "^9.39.4",
+    "@redocly/cli": "^1.34.17",
+    "@typescript-eslint/parser": "^8.62.1",
+    "auth": "^1.6.23",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^15.5.20",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-simple-import-sort": "^12.1.1",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "globals": "^16.5.0",
+    "prettier": "^3.9.4",
+    "turbo": "^2.10.3"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "frontend:dev": "turbo run dev --filter=flowinquiry-frontend",
+    "docs:dev": "turbo run dev --filter=flowinquiry-docs",
+    "backend:dev": "./gradlew :apps:backend:server:bootRun",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "frontend:test": "turbo run test --filter=flowinquiry-frontend",
+    "frontend:test:ui": "turbo run test:ui --filter=flowinquiry-frontend",
+    "postinstall": "if [ \"$SKIP_POSTINSTALL\" != \"1\" ]; then tools/githooks/setup-hooks.sh && cd apps/frontend && pnpm playwright:install; fi",
+    "check-env": "tools/check-env.sh",
+    "backend:setup": "tools/setup/backend-env.sh",
+    "frontend:setup": "tools/setup/frontend-env.sh",
+    "docker:up": "docker compose -f docker/services.yml up -d",
+    "docker:down": "docker compose -f docker/services.yml down",
+    "frontend:build": "turbo run build --filter=flowinquiry-frontend",
+    "docs:build": "turbo run build --filter=flowinquiry-docs",
+    "docker:deploy": "sh -c './gradlew :apps:backend:server:jib -Djib.dockerClient.executable=/usr/local/bin/docker && tools/build-frontend-image.sh $TAG'",
+    "generate-docs": "redocly build-docs http://localhost:8080/v3/api-docs.yaml --config .redocly.yaml -o apps/docs/public/api-docs/index.html"
+  },
+  "pnpm": {
+    "patchedDependencies": {
+      "nextra-theme-docs@4.6.1": "patches/nextra-theme-docs@4.6.1.patch"
+    }
+  },
+  "packageManager": "pnpm@10.32.1"
+}

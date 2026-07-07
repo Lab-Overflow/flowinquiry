@@ -1,0 +1,18 @@
+plugins {
+    id 'java-library'
+    id "flowinquiry.code-conventions"
+}
+
+group = 'io.flowinquiry'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    api(libs.liquibase)
+}
+
+test {
+    useJUnitPlatform()
+}

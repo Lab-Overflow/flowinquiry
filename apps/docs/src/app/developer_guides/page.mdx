@@ -1,0 +1,71 @@
+---
+description: Discover the programming languages and development tools powering FlowInquiry. Built with Java, TypeScript, Python, and AI-driven automation, FlowInquiry leverages modern frameworks, databases, and cloud-native technologies for seamless ticket management and workflow customization
+---
+
+import { Callout, Tabs } from "nextra/components";
+
+# Programming languages and Development tools
+
+FlowInquiry is an application consisting of two components: a front-end and a back-end. Each component can be hosted on a separate service. To run the FlowInquiry application, both the frontend and backend must be deployed properly.
+
+The developer guidelines provide foundational knowledge for those contributing to the FlowInquiry codebase. If you encounter issues with the FlowInquiry codebase and the documentation doesn't resolve them, feel free to raise an issue in our GitHub repository.
+
+## Window users
+
+FlowInquiry's source code is primarily written in Java, TypeScript, and Python, making it platform-independent. However, some setup scripts are written in Bash and are supported only in Bash-enabled environments like macOS and Linux. If you're using Windows, you can enable Bash support through one of the following options:
+
+- Windows Subsystem for Linux (WSL)
+- Cygwin
+- Linux Virtual Machine
+- Git bash
+
+<Callout type="info" emoji="ℹ️">
+  We recommend using Git Bash to execute FlowInquiry scripts, as it is the
+  default terminal installed with Git on Windows. Additionally, all our scripts
+  are tested and verified using Git Bash on the Windows platform to ensure
+  compatibility.
+</Callout>
+
+When installing Git from the official [Git for Windows](https://gitforwindows.org/) website, make sure to select **Git Bash** in the installation components.
+After installation, you can verify that Git Bash is available by opening the **Start Menu** and searching for **Git Bash**.
+
+## Development tools
+
+We strive to use the best tools to enhance our team's productivity. Below are the tools we use in our development process
+
+<Tabs items={['Common', 'Front-end', 'Back-end']}>
+    <Tabs.Tab>
+        **Docker**: We use Docker to run external components like the PostgreSQL database and to build Docker images for FlowInquiry's front-end and back-end
+    </Tabs.Tab>
+    <Tabs.Tab>
+        **Visual Studio Code**: Most of our developers use Visual Studio Code for working with TypeScript, Node.js, and any tasks related to scripts or text files.
+
+        **Intellij Ultimate**: A few developers on our team find they are more productive using IntelliJ IDEA for Next.js/React projects. While comparing Visual Studio Code to IntelliJ IDEA isn't entirely fair, we've found that refactoring front-end code is significantly more efficient with IntelliJ Ultimate.
+
+    </Tabs.Tab>
+    <Tabs.Tab>
+        **Intellij**: you could develop the FlowInquiry back-end by using IntelliJ Community or IntelliJ Ultimate.
+    </Tabs.Tab>
+
+</Tabs>
+
+## Git hooks
+
+Our goal is to automate as many development tasks as possible—everything from code formatting to convention checks across our Java and Next.js/TypeScript projects. To enforce this consistently, we’ve added Git hooks that automatically run these tools before any commit goes through.
+To install the Git hook:
+
+1. Open a terminal in your FlowInquiry project root.
+2. Run:
+
+```bash
+tools/githooks/setup-hooks.sh
+```
+
+3. You should see:
+
+```bash
+✅ pre-commit hook set up!
+✅ pre-push hook set up!
+```
+
+And that’s it—you’re all set!
